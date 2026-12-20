@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with Oxford BioChronometrics SecureLead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D0524;
+    --bg2: #241052;
+    --ink: #F3F0FF;
+    --muted: #C4BAE6;
+    --accent: #6E3FF3;
+    --accent-hover: #8358FF;
+    --lilac: #B9A4FF;
+    --card: rgba(255, 255, 255, 0.06);
+    --line: rgba(185, 164, 255, 0.22);
+    --human: #7FD3FF;
+    --bot: #FF9E6B;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: "Quicksand", system-ui, sans-serif;
+    font-weight: 500;
+    color: var(--ink);
+    background: radial-gradient(1200px 600px at 85% -10%, #5B2BB8 0%, transparent 60%),
+                radial-gradient(900px 500px at -10% 10%, #3A1A7A 0%, transparent 55%),
+                linear-gradient(180deg, var(--bg2) 0%, var(--bg) 45%, var(--bg) 100%);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  a { color: var(--lilac); }
+  a:hover { color: #FFFFFF; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 64px; }
+  header { display: flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .brand { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand b { font-size: 15px; letter-spacing: .04em; }
+  .brand span { font-size: 11px; letter-spacing: .1em; color: var(--muted); }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.15; font-weight: 600; margin: 0 0 12px; }
+  h1 em { font-style: normal; color: var(--lilac); }
+  .lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; max-width: 680px; }
+  .status { display: inline-flex; align-items: center; gap: 10px; background: rgba(127, 211, 255, .1); border: 1px solid rgba(127, 211, 255, .35); color: var(--human); padding: 8px 16px; border-radius: 99px; font-weight: 600; font-size: 15px; margin-bottom: 40px; }
+  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--human); }
+  .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; counter-reset: step; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; display: grid; grid-template-columns: 52px 1fr; gap: 20px; }
+  .num { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+  .step h2 { font-size: 22px; font-weight: 600; margin: 4px 0 8px; }
+  .step p { margin: 0 0 12px; color: var(--muted); }
+  .step p:last-child { margin-bottom: 0; }
+  .step ol { margin: 0 0 12px; padding-left: 20px; color: var(--muted); }
+  .step li { margin-bottom: 4px; }
+  .step li b, .step p b { color: var(--ink); }
+  .code { position: relative; background: #070214; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin: 8px 0 14px; }
+  .code pre { margin: 0; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 14px; line-height: 1.7; color: #E3DBFF; white-space: pre-wrap; word-break: break-all; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 99px; border: none; background: var(--accent); color: #FFFFFF; font: inherit; font-weight: 700; font-size: 15px; cursor: pointer; text-decoration: none; }
+  .btn:hover { background: var(--accent-hover); color: #FFFFFF; }
+  .btn.ghost { background: transparent; border: 1.5px solid var(--lilac); color: var(--ink); }
+  .btn.ghost:hover { background: rgba(185, 164, 255, .12); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 12px; }
+  .chip { padding: 6px 14px; border-radius: 99px; font-weight: 700; font-size: 14px; }
+  .chip.human { background: rgba(127, 211, 255, .14); color: var(--human); border: 1px solid rgba(127, 211, 255, .4); }
+  .chip.bot { background: rgba(255, 158, 107, .14); color: var(--bot); border: 1px solid rgba(255, 158, 107, .4); }
+  .routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 8px 0 14px; }
+  .route { border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+  .route .chip { display: inline-block; margin-bottom: 8px; }
+  .route p { margin: 0; font-size: 15px; }
+  h3 { font-size: 26px; font-weight: 600; margin: 56px 0 16px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 4px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; padding: 14px 0; list-style-position: outside; }
+  details p { color: var(--muted); margin: 0 0 16px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .plan b { display: block; font-size: 17px; }
+  .plan .price { font-size: 26px; font-weight: 700; margin: 6px 0 2px; }
+  .plan span { color: var(--muted); font-size: 14px; }
+  .help { margin-top: 56px; background: linear-gradient(120deg, rgba(110, 63, 243, .35), rgba(110, 63, 243, .12)); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+  .help h3 { margin: 0 0 6px; }
+  .help p { margin: 0; color: var(--muted); }
+  footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+  @media (max-width: 560px) {
+    .step { grid-template-columns: 1fr; padding: 22px; }
+    .num { width: 44px; height: 44px; font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <svg width="44" height="44" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="none" stroke="#B9A4FF" stroke-width="2.4"></circle><path d="M11 11 L23 23 M23 11 L11 23" stroke="#B9A4FF" stroke-width="2.4" stroke-linecap="round"></path></svg>
+    <div class="brand"><b>OXFORD BIOCHRONOMETRICS</b><span>STOP FRAUD. STAY RELEVANT.</span></div>
+  </header>
+
+  <h1>Welcome to <em>SecureLead</em>. Let's get your leads verified.</h1>
+  <p class="lead">Four quick steps and every new lead in your CRM will be marked Human or Bot before your team calls or texts it. Most accounts are set up in about ten minutes.</p>
+  <div class="status">App installed in this account</div>
+
+  <ol class="steps">
+    <li class="step">
+      <div class="num" aria-hidden="true">1</div>
+      <div>
+        <h2>Add the Ox code to your pages</h2>
+        <p>Place this code at the bottom of every page that has a lead form, right above the closing <code>&lt;/body&gt;</code> tag. It runs quietly in the background. Your prospects never see a CAPTCHA or an extra step.</p>
+        <div class="code"><pre id="snippet">&lt;script src="//c1.ox-bio.com/t0?oxhrt=[YOUR CODE]&amp;oxuid=[YOUR ID]&amp;cid1=MyCampaign"&gt;&lt;/script&gt;</pre></div>
+        <p><button class="btn" id="copyBtn" type="button">Copy code</button> <span id="copyMsg" role="status" style="margin-left: 10px; color: var(--human); font-weight: 700"></span></p>
+        <p>Your personal code is in your Ox dashboard under <b>Setup and billing</b>. Use that version: it already has your account values filled in.</p>
+        <p><b>Funnels and websites in your CRM:</b> open the funnel, go to <b>Settings</b>, then paste the code into the <b>Tracking Code</b> box for the footer (body). Repeat for each funnel or website with a form.</p>
+        <p><b>Your own website:</b> paste the code right above <code>&lt;/body&gt;</code> on each page with a form, including any page where a CRM form is embedded.</p>
+        <p><b>Optional labels:</b> add <code>cid1</code>, <code>cid2</code>, <code>cid3</code> for campaigns or lead sources, and <code>ad-id1</code> through <code>ad-id4</code> for individual ads. Your dashboard breaks out bot rates by these labels, for example <code>&amp;cid1=VendorB</code>.</p>
+        <p><b>Tip:</b> a dedicated landing page for each campaign or lead vendor gives you the cleanest numbers, because other traffic can't mix in.</p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="num" aria-hidden="true">2</div>
+      <div>
+        <h2>Send a test lead</h2>
+        <p>Open one of your pages in a normal browser and submit the form like a real prospect would. Then open that contact in your CRM. Within a few seconds you should see:</p>
+        <ol>
+          <li>The tag <b>ox-human</b> on the contact</li>
+          <li>The custom field <b>Ox Verdict</b> set to <b>Human</b></li>
+        </ol>
+        <p>Nothing there after a minute? Check that the code is right above <code>&lt;/body&gt;</code> on the page you used and that you saved and published the funnel.</p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="num" aria-hidden="true">3</div>
+      <div>
+        <h2>Route leads by verdict</h2>
+        <p>Every new lead gets one of two tags. Use them as workflow triggers so only real people reach your dialer and SMS.</p>
+        <div class="routes">
+          <div class="route"><span class="chip human">ox-human</span><p>Add to your power dialer queue and start your SMS sequence.</p></div>
+          <div class="route"><span class="chip bot">ox-bot</span><p>Set Do Not Disturb and move to a Quarantine pipeline stage.</p></div>
+        </div>
+        <p><b>Set it up:</b> create a workflow with the trigger <b>Contact Tag Added</b>, choose <b>ox-human</b> or <b>ox-bot</b>, then add the actions you want. Need help? We can set it up with you.</p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="num" aria-hidden="true">4</div>
+      <div>
+        <h2>Watch your results</h2>
+        <p>Your Ox dashboard shows verified leads, your bot rate over time, and which lead sources and campaigns send the most bots. Set a bot-rate target and see at a glance when a vendor goes over it.</p>
+        <p><a class="btn" href="https://dashboard.ox-bio.com" target="_blank" rel="noopener">Open the Ox dashboard</a></p>
+      </div>
+    </li>
+  </ol>
+
+  <h3>Plans</h3>
+  <p style="color: var(--muted); margin: -6px 0 16px">Your first 1,000 verifications are free. Billing runs through your CRM account, so there's nothing extra to set up.</p>
+  <div class="plans">
+    <div class="plan"><b>Starter</b><div class="price">$49</div><span>2,500 leads / month</span></div>
+    <div class="plan"><b>Growth</b><div class="price">$149</div><span>10,000 leads / month</span></div>
+    <div class="plan"><b>Pro</b><div class="price">$399</div><span>50,000 leads / month</span></div>
+    <div class="plan"><b>Scale</b><div class="price">$899</div><span>150,000 leads / month</span></div>
+  </div>
+  <p style="color: var(--muted); font-size: 15px">Need more than a million verifications a month? <a href="mailto:info@oxford-biochron.com">Talk to us about enterprise pricing.</a></p>
+
+  <h3>Common questions</h3>
+  <details>
+    <summary>Will my prospects notice anything?</summary>
+    <p>No. Ox works in the background while the visitor uses the page. There are no puzzles, checkboxes or extra steps, so your form conversion rate isn't affected.</p>
+  </details>
+  <details>
+    <summary>Does the code slow down my pages?</summary>
+    <p>The code sits at the very bottom of the page, after your content, so your page and form load as they normally do.</p>
+  </details>
+  <details>
+    <summary>What happens to leads marked Bot?</summary>
+    <p>They stay in your CRM with the ox-bot tag, so you keep a full record. Your workflow decides what happens next. We recommend Do Not Disturb plus a Quarantine stage, so no one on your team calls or texts them.</p>
+  </details>
+  <details>
+    <summary>Can I see which lead vendors send bots?</summary>
+    <p>Yes. The Sources view in your Ox dashboard shows the bot rate for every lead source, campaign and form. Use it to hold vendors accountable and stop paying for fake leads.</p>
+  </details>
+  <details>
+    <summary>I manage several client accounts. Do I set this up for each one?</summary>
+    <p>Agencies can install Ox across all client accounts at once from the App Marketplace. Each client account then needs the code added to its own pages and its routing workflow imported.</p>
+  </details>
+
+  <div class="help">
+    <div>
+      <h3>Need a hand?</h3>
+      <p>Our team will help you get set up. Reach out any time.</p>
+    </div>
+    <a class="btn" href="mailto:info@oxford-biochron.com">Contact support</a>
+  </div>
+
+  <footer>© Oxford BioChronometrics LLC 2026. All rights reserved.</footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copyBtn');
+    var msg = document.getElementById('copyMsg');
+    var code = document.getElementById('snippet').textContent;
+    btn.addEventListener('click', function () {
+      function done(ok) { msg.textContent = ok ? 'Copied' : 'Select the code above and copy it'; setTimeout(function () { msg.textContent = ''; }, 2500); }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta); done(ok);
+        }
+      } catch (e) { done(false); }
+    });
+  })();
+</script>
+</body>
+</html>
