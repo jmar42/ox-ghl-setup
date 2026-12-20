@@ -103,14 +103,15 @@
     <li class="step">
       <div class="num" aria-hidden="true">1</div>
       <div>
-        <h2>Add the Oxford BioChronometrics code to your pages</h2>
-        <p>Place this code at the bottom of every page that has a lead form, right above the closing <code>&lt;/body&gt;</code> tag. It runs quietly in the background. Your prospects never see a CAPTCHA or an extra step.</p>
-        <div class="code"><pre id="snippet">&lt;script src="//c1.ox-bio.com/t0?oxhrt=[YOUR CODE]&amp;oxuid=[YOUR ID]&amp;cid1=MyCampaign"&gt;&lt;/script&gt;</pre></div>
-        <p><button class="btn" id="copyBtn" type="button">Copy code</button> <span id="copyMsg" role="status" style="margin-left: 10px; color: var(--human); font-weight: 700"></span></p>
-        <p>Your personal code is in your Oxford BioChronometrics dashboard under <b>Setup and billing</b>. Use that version: it already has your account values filled in.</p>
-        <p><b>Funnels and websites in your CRM:</b> open the funnel, go to <b>Settings</b>, then paste the code into the <b>Tracking Code</b> box for the footer (body). Repeat for each funnel or website with a form.</p>
-        <p><b>Your own website:</b> paste the code right above <code>&lt;/body&gt;</code> on each page with a form, including any page where a CRM form is embedded.</p>
-        <p><b>Optional labels:</b> add <code>cid1</code>, <code>cid2</code>, <code>cid3</code> for campaigns or lead sources, and <code>ad-id1</code> through <code>ad-id4</code> for individual ads. Your dashboard breaks out bot rates by these labels, for example <code>&amp;cid1=VendorB</code>.</p>
+        <h2>Add the Oxford BioChronometrics line to your pages</h2>
+        <p>When you installed the app, you were shown one line of code made for your account. Place it at the bottom of every page that has a lead form, right above the closing <code>&lt;/body&gt;</code> tag. It runs quietly in the background. Your prospects never see a CAPTCHA or an extra step.</p>
+        <div class="code"><pre id="snippet">&lt;script src="https://[connector address]/t/[YOUR ACCOUNT ID].js"&gt;&lt;/script&gt;</pre></div>
+        <p><button class="btn" id="copyBtn" type="button">Copy example</button> <span id="copyMsg" role="status" style="margin-left: 10px; color: var(--human); font-weight: 700"></span></p>
+        <p>Use the line from your install screen: it already has your account filled in. Lost it? Email <a href="mailto:info@oxford-biochron.com">info@oxford-biochron.com</a>.</p>
+        <p><b>Funnels and websites in your CRM:</b> open the funnel, go to <b>Settings</b>, then paste the line into the <b>Tracking Code</b> box for the footer (body). Repeat for each funnel or website with a form.</p>
+        <p><b>Your own website:</b> paste the line right above <code>&lt;/body&gt;</code> on each page with a form, including any page where a CRM form is embedded.</p>
+        <p><b>Add one hidden field to each form:</b> in the form builder, add the custom field <b>Oxford BioChronometrics Lead ID</b> as a hidden field. The line fills it in, so each lead can be matched with its verification.</p>
+        <p><b>Campaign tracking:</b> <code>utm_source</code>, <code>utm_campaign</code> and other UTM values in your page links are picked up automatically, and your dashboard breaks out bot rates by them.</p>
         <p><b>Tip:</b> a dedicated landing page for each campaign or lead vendor gives you the cleanest numbers, because other traffic can't mix in.</p>
       </div>
     </li>
@@ -124,7 +125,7 @@
           <li>The tag <b>ox-human</b> on the contact</li>
           <li>The custom field <b>Oxford BioChronometrics Verdict</b> set to <b>Human</b></li>
         </ol>
-        <p>Nothing there after a minute? Check that the code is right above <code>&lt;/body&gt;</code> on the page you used and that you saved and published the funnel.</p>
+        <p>Nothing there after a minute? Check that the line is right above <code>&lt;/body&gt;</code> on the page you used, that the form has the hidden <b>Oxford BioChronometrics Lead ID</b> field, and that you saved and published the funnel.</p>
       </div>
     </li>
 
@@ -176,11 +177,11 @@
   </details>
   <details>
     <summary>What counts as a verification?</summary>
-    <p>Every time a page with the Oxford BioChronometrics code loads, that visit is verified and counts toward your plan, whether or not the visitor submits the form. Add the code only to the pages you want verified, normally your lead form pages.</p>
+    <p>Every time a page with the Oxford BioChronometrics line loads, that visit is verified and counts toward your plan, whether or not the visitor submits the form. Add the line only to the pages you want verified, normally your lead form pages.</p>
   </details>
   <details>
     <summary>How do I stop verification?</summary>
-    <p>The code verifies every visit for as long as it is on a page. To stop, uninstall the app, which switches verification off for your account, and remove the code from your pages.</p>
+    <p>Uninstall the app. Verification stops on all your pages within a few minutes, even if the line is still on them. You can remove the line from your pages too.</p>
   </details>
   <details>
     <summary>Can I see which lead vendors send bots?</summary>
