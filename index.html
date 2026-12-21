@@ -96,7 +96,7 @@
   </header>
 
   <h1>Welcome to <em>SecureLead</em>. Let's get your leads verified.</h1>
-  <p class="lead">Four quick steps and every new lead in your CRM will be marked Human or Bot before your team calls or texts it. Most accounts are set up in about ten minutes.</p>
+  <p class="lead">Three quick steps and every new lead in your CRM will be marked Human or Bot before your team calls or texts it. Most accounts are set up in about ten minutes.</p>
   <div class="status">App installed in this account</div>
 
   <ol class="steps">
@@ -104,14 +104,14 @@
       <div class="num" aria-hidden="true">1</div>
       <div>
         <h2>Add the Oxford BioChronometrics code to your form pages</h2>
-        <p>When you installed the app, you were shown the code made for your account. Place all of it at the bottom of every page that has a lead form, right above the closing <code>&lt;/body&gt;</code> tag. It runs quietly in the background. Your prospects never see a CAPTCHA or an extra step.</p>
-        <div class="code"><pre id="snippet">&lt;script async src="https://[connector address]/t/[YOUR ACCOUNT ID].js"&gt;&lt;/script&gt;&lt;noscript&gt;&lt;img src="https://[connector address]/n/[YOUR ACCOUNT ID].gif" height="0" width="0" style="display:none" alt=""&gt;&lt;/noscript&gt;</pre></div>
+        <p>Copy the code below and replace <b>YOUR-LOCATION-ID</b> (twice) with your account's Location ID: in your CRM, open <b>Settings › Business Profile</b> and copy the <b>Location ID</b>. Place all of it at the bottom of every page that has a lead form, right above the closing <code>&lt;/body&gt;</code> tag. It runs quietly in the background. Your prospects never see a CAPTCHA or an extra step.</p>
+        <div class="code"><pre id="snippet">&lt;script async src="https://oxbio-connect.ox-bio.workers.dev/t/YOUR-LOCATION-ID.js"&gt;&lt;/script&gt;&lt;noscript&gt;&lt;img src="https://oxbio-connect.ox-bio.workers.dev/n/YOUR-LOCATION-ID.gif" height="0" width="0" style="display:none" alt=""&gt;&lt;/noscript&gt;</pre></div>
         <p><button class="btn" id="copyBtn" type="button">Copy example</button> <span id="copyMsg" role="status" style="margin-left: 10px; color: var(--human); font-weight: 700"></span></p>
-        <p>Use the line from your install screen: it already has your account filled in. It may not show up under View Page Source on CRM pages; that's normal. Lost it? Email <a href="mailto:info@oxford-biochron.com">info@oxford-biochron.com</a>.</p>
+        <p>Each client account uses its own Location ID. To check the code works, open <code>https://oxbio-connect.ox-bio.workers.dev/t/YOUR-LOCATION-ID.js</code> in your browser: a page of code means it's active, a blank page means the Location ID is wrong or the app isn't installed in that account. The code may not show up under View Page Source on CRM pages; that's normal. Need help? Email <a href="mailto:info@oxford-biochron.com">info@oxford-biochron.com</a>.</p>
         <p><b>Funnels and websites in your CRM:</b> open the exact page (funnel step) that has the form in the builder, click <b>Tracking Code</b>, and paste the line into <b>Footer Tracking</b>. Repeat for each page with a form. Do not use the funnel-wide <b>Settings</b> tracking boxes: the line must be on the form page itself, not on every page.</p>
         <p><b>Your own website:</b> paste the line right above <code>&lt;/body&gt;</code> on the exact page with the form, including any page where a CRM form is embedded. Not in a site-wide header or tag manager that loads it on every page.</p>
         <p><b>Add one hidden field to each form:</b> in the form builder, add the custom field <b>Oxford BioChronometrics Lead ID</b> as a hidden field. The line fills it in, so each lead can be matched with its verification.</p>
-        <p><b>Campaign tracking:</b> <code>utm_source</code>, <code>utm_campaign</code> and other UTM values in your page links are picked up automatically. To label a page yourself, add your campaign or ad ID inside the script tag: <code>data-cid1</code> to <code>data-cid3</code> for campaign IDs (or lead vendors), <code>data-ad-id1</code> to <code>data-ad-id4</code> for ad IDs. For example <code>data-cid1="vendorb"</code>. Your dashboard can filter bot rates by each label.</p>
+        <p><b>Campaign tracking:</b> <code>utm_source</code>, <code>utm_campaign</code> and other UTM values in your page links are picked up automatically. To label a page yourself, add your campaign or ad ID inside the script tag: <code>data-cid1</code> to <code>data-cid3</code> for campaign IDs (or lead vendors), <code>data-ad-id1</code> to <code>data-ad-id4</code> for ad IDs. For example <code>data-cid1="vendorb"</code>. The labels are recorded with each verification.</p>
         <p><b>Tip:</b> a dedicated landing page for each campaign or lead vendor gives you the cleanest numbers, because other traffic can't mix in.</p>
       </div>
     </li>
@@ -142,14 +142,6 @@
       </div>
     </li>
 
-    <li class="step">
-      <div class="num" aria-hidden="true">4</div>
-      <div>
-        <h2>Watch your results</h2>
-        <p>Your Oxford BioChronometrics dashboard shows verified leads, your bot rate over time, and which lead sources and campaigns send the most bots. Set a bot-rate target and see at a glance when a vendor goes over it.</p>
-        <p><a class="btn" href="https://dashboard.ox-bio.com" target="_blank" rel="noopener">Open your Oxford BioChronometrics dashboard</a></p>
-      </div>
-    </li>
   </ol>
 
   <h3>Plans</h3>
@@ -160,7 +152,7 @@
     <div class="plan"><b>Pro</b><div class="price">$399</div><span>50,000 verifications / month</span></div>
     <div class="plan"><b>Scale</b><div class="price">$899</div><span>150,000 verifications / month</span></div>
   </div>
-  <p style="color: var(--muted); font-size: 15px">Need more than a million verifications a month? <a href="mailto:info@oxford-biochron.com">Talk to us about enterprise pricing.</a></p>
+  <p style="color: var(--muted); font-size: 15px">Need more than a million verifications a month? <a href="mailto:info@oxford-biochron.com">Talk to us about enterprise pricing.</a> Enterprise plans can include real-time verification, with verdicts in seconds.</p>
 
   <h3>Common questions</h3>
   <details>
@@ -177,7 +169,7 @@
   </details>
   <details>
     <summary>Can I see bots from YouTube, Facebook or Google ads?</summary>
-    <p>Not on those sites themselves: nobody can add code to YouTube, Facebook or Google. But every visitor they send is verified the moment they land on your page. Add UTM values to your ad links, for example <code>?utm_source=youtube&amp;utm_campaign=spring</code>, and your dashboard shows the bot rate for each source, so you can see which channel sends bots. Each lead in your CRM still gets its own Human or Bot tag.</p>
+    <p>Not on those sites themselves: nobody can add code to YouTube, Facebook or Google. But every visitor they send is verified the moment they land on your page. Add UTM values to your ad links, for example <code>?utm_source=youtube&amp;utm_campaign=spring</code> and they're recorded with each verification. Each lead in your CRM gets its own Human or Bot tag.</p>
   </details>
   <details>
     <summary>What counts as a verification?</summary>
@@ -189,11 +181,11 @@
   </details>
   <details>
     <summary>Can I see which lead vendors send bots?</summary>
-    <p>Yes. The Sources view in your Oxford BioChronometrics dashboard shows the bot rate for every lead source, campaign and form. Use it to hold vendors accountable and stop paying for fake leads.</p>
+    <p>Yes. Every lead carries its Human or Bot tag next to its lead source, so you can filter your contacts by source and tag (for example with a Smart List) and see which vendors send bots. A dashboard with bot rates by source is coming soon.</p>
   </details>
   <details>
     <summary>I manage several client accounts. Do I set this up for each one?</summary>
-    <p>Agencies can install Oxford BioChronometrics across all client accounts at once from the App Marketplace. Each client account then needs the code added to its own pages and its routing workflow imported.</p>
+    <p>Agencies can install Oxford BioChronometrics across all client accounts at once from the App Marketplace. Each client account then needs the code added to its own pages and its routing workflows set up.</p>
   </details>
 
   <div class="help">
