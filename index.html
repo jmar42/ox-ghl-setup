@@ -120,12 +120,12 @@
       <div class="num" aria-hidden="true">2</div>
       <div>
         <h2>Send a test lead</h2>
-        <p>Open one of your pages in a normal browser and submit the form like a real prospect would. Then open that contact in your CRM. Within a few seconds you should see:</p>
+        <p>Open one of your pages in a normal browser and submit the form like a real prospect would. Then open that contact in your CRM. Right away it shows the tag <b>ox-pending</b>. Within about 10 minutes you should see:</p>
         <ol>
           <li>The tag <b>ox-human</b> on the contact</li>
           <li>The custom field <b>Oxford BioChronometrics Verdict</b> set to <b>Human</b></li>
         </ol>
-        <p>Nothing there after a minute? Check that the line is right above <code>&lt;/body&gt;</code> on the page you used, that the form has the hidden <b>Oxford BioChronometrics Lead ID</b> field, and that you saved and published the funnel.</p>
+        <p>Still pending after 10 minutes, or marked <b>ox-unverified</b>? Check that the line is right above <code>&lt;/body&gt;</code> on the page you used, that the form has the hidden <b>Oxford BioChronometrics Lead ID</b> field, and that you saved and published the funnel.</p>
       </div>
     </li>
 
@@ -133,7 +133,7 @@
       <div class="num" aria-hidden="true">3</div>
       <div>
         <h2>Route leads by verdict</h2>
-        <p>Every new lead gets one of two tags. Use them as workflow triggers so only real people reach your dialer and SMS.</p>
+        <p>Every new lead is tagged <b>ox-pending</b> first, then <b>ox-human</b> or <b>ox-bot</b> once verified, usually within 10 minutes. A lead that can't be verified gets <b>ox-unverified</b>. Use the final tags as workflow triggers so only real people reach your dialer and SMS.</p>
         <div class="routes">
           <div class="route"><span class="chip human">ox-human</span><p>Add to your power dialer queue and start your SMS sequence.</p></div>
           <div class="route"><span class="chip bot">ox-bot</span><p>Set Do Not Disturb and move to a Quarantine pipeline stage.</p></div>
