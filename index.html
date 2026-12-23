@@ -110,6 +110,7 @@
         <p>Each client account uses its own Location ID. To check the code works, open <code>https://oxbio-connect.ox-bio.workers.dev/t/YOUR-LOCATION-ID.js</code> in your browser: a page of code means it's active, a blank page means the Location ID is wrong or the app isn't installed in that account. The code may not show up under View Page Source on CRM pages; that's normal. Need help? Email <a href="mailto:info@oxford-biochron.com">info@oxford-biochron.com</a>.</p>
         <p><b>Funnels and websites in your CRM:</b> open the exact page (funnel step) that has the form in the builder, click <b>Tracking Code</b>, and paste the line into <b>Footer Tracking</b>. Repeat for each page with a form. Do not use the funnel-wide <b>Settings</b> tracking boxes: the line must be on the form page itself, not on every page.</p>
         <p><b>Your own website:</b> paste the line right above <code>&lt;/body&gt;</code> on the exact page with the form, including any page where a CRM form is embedded. Not in a site-wide header or tag manager that loads it on every page.</p>
+        <p><b>You pay for every page where the line runs.</b> Each load of a page with the line counts as a verification, whether or not the visitor submits. If you add it site-wide, every page view on your site counts toward your plan, including pages with no form.</p>
         <p><b>Add one hidden field to each form:</b> in the form builder, add the custom field <b>Oxford BioChronometrics Lead ID</b> as a hidden field. The line fills it in, so each lead can be matched with its verification.</p>
         <p><b>Campaign tracking:</b> <code>utm_source</code>, <code>utm_campaign</code> and other UTM values in your page links are picked up automatically. To label a page yourself, add your campaign or ad ID inside the script tag: <code>data-cid1</code> to <code>data-cid3</code> for campaign IDs (or lead vendors), <code>data-ad-id1</code> to <code>data-ad-id4</code> for ad IDs. For example <code>data-cid1="vendorb"</code>. The labels are recorded with each verification.</p>
         <p><b>Tip:</b> a dedicated landing page for each campaign or lead vendor gives you the cleanest numbers, because other traffic can't mix in.</p>
@@ -174,7 +175,7 @@
   </details>
   <details>
     <summary>What counts as a verification?</summary>
-    <p>Every time a page with the Oxford BioChronometrics line loads, that visit is verified and counts toward your plan, whether or not the visitor submits the form. Add the line only to the pages you want verified, normally your lead form pages.</p>
+    <p>Every time a page with the Oxford BioChronometrics line loads, that visit is verified and counts toward your plan, whether or not the visitor submits the form. Add the line only to the pages you want verified, normally your lead form pages. If you put it on every page of your site, every page view counts.</p>
   </details>
   <details>
     <summary>How do I stop verification?</summary>
